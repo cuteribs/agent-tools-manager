@@ -11,6 +11,11 @@ import agentsRouter from './routes/agents.js';
 import promptsRouter from './routes/prompts.js';
 import mcpsRouter from './routes/mcps.js';
 import marketplacesRouter from './routes/marketplaces.js';
+import hooksRouter from './routes/hooks.js';
+import copilotPluginsRouter from './routes/copilot-plugins.js';
+import copilotAgentsRouter from './routes/copilot-agents.js';
+import copilotSkillsRouter from './routes/copilot-skills.js';
+import copilotSettingsRouter from './routes/copilot-settings.js';
 import { getClaudeDir } from './services/claude-config.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -39,6 +44,11 @@ app.use('/api/agents', agentsRouter);
 app.use('/api/prompts', promptsRouter);
 app.use('/api/mcps', mcpsRouter);
 app.use('/api/marketplaces', marketplacesRouter);
+app.use('/api/hooks', hooksRouter);
+app.use('/api/copilot/plugins', copilotPluginsRouter);
+app.use('/api/copilot/agents', copilotAgentsRouter);
+app.use('/api/copilot/skills', copilotSkillsRouter);
+app.use('/api/copilot/settings', copilotSettingsRouter);
 
 // Config endpoint
 app.get('/api/config', async (_req, res) => {

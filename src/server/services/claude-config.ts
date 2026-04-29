@@ -42,6 +42,15 @@ export interface ClaudeSettings {
   enabledPrompts?: string[];
   disabledPrompts?: string[];
   mcpServers?: Record<string, McpServerConfig>;
+  hooks?: Partial<Record<string, Array<{
+    matcher: string;
+    hooks: Array<{
+      _id?: string;
+      type: 'command';
+      command: string;
+      disabled?: boolean;
+    }>;
+  }>>>;
   [key: string]: unknown;
 }
 
